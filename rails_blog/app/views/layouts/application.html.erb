@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruby on Rails Blog CRUD</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <meta name="description" content="AI generated frontend for Ruby on Rails blog CRUD pages">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <script>
+    let lastUpdate = Date.now();
+
+    function checkForUpdates() {
+      fetch('/check-updates')
+        .then(response => response.json())
+        .then(data => {
+          if (data.lastUpdate > lastUpdate) {
+            lastUpdate = data.lastUpdate;
+            location.reload();
+          }
+        })
+        .catch(error => console.log('Помилка перевірки оновлень:', error));
+    }
+
+    setInterval(checkForUpdates, 5000);
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) checkForUpdates();
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><%= link_to "Rails Blog", root_path %></h1>
+      <nav>
+        <%= link_to "Головна", root_path, class: "btn btn-secondary" %>
+        <%= link_to "CRUD керування", manage_posts_path, class: "btn btn-ghost" %>
+        <%= link_to "Новий пост", new_post_path, class: "btn btn-primary" %>
+      </nav>
+    </header>
+    <main>
+      <%= yield %>
+    </main>
+    <footer>
+      <p>&copy; 2026 Ruby on Rails Blog · AI generated CRUD frontend</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<section class="crud-page manage-page">
+  <div class="crud-hero compact-hero">
+    <div>
+      <span class="section-kicker">CRUD dashboard</span>
+      <h2>Керування постами</h2>
+      <p>Окрема сторінка для створення, перегляду, редагування та видалення публікацій у Rails-проєкті.</p>
+    </div>
+    <div class="crud-hero-actions">
+      <%= link_to "Створити новий пост", new_post_path, class: "btn btn-primary" %>
+      <%= link_to "На головну", root_path, class: "btn btn-ghost" %>
+    </div>
+  </div>
+
+  <% if @posts.empty? %>
+    <div class="empty-state crud-empty">
+      <div class="empty-illustration">📝</div>
+      <h3>Постів ще немає</h3>
+      <p>Створіть першу публікацію, щоб перевірити всі CRUD-сторінки.</p>
+      <%= link_to "Створити пост", new_post_path, class: "btn btn-primary" %>
+    </div>
+  <% else %>
+    <div class="dashboard-grid">
+      <% @posts.reverse.each do |post| %>
+        <article class="dashboard-card ai-panel-card">
+          <div class="dashboard-thumb">
+            <% if post[:image] %>
+              <%= image_tag post[:image], alt: post[:title] %>
+            <% else %>
+              <div class="dashboard-placeholder">Rails</div>
+            <% end %>
+          </div>
+
+          <div class="dashboard-info">
+            <span class="post-badge muted-badge">ID: <%= post[:id] %></span>
+            <h3><%= link_to post[:title], post_path(post[:id]) %></h3>
+            <p class="post-meta">Створено: <%= post[:created_at] %></p>
+            <p class="post-excerpt"><%= truncate(post[:content], length: 150) %></p>
+          </div>
+
+          <div class="dashboard-actions">
+            <%= link_to "Show", post_path(post[:id]), class: "btn btn-secondary" %>
+            <%= link_to "Edit", edit_post_path(post[:id]), class: "btn btn-warning" %>
+            <%= button_to "Delete", post_path(post[:id]), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Видалити пост?" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+</section>

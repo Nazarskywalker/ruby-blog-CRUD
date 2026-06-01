@@ -1,0 +1,80 @@
+<% post_exists = post.present? %>
+<% submit_text ||= post_exists ? "Зберегти зміни" : "Опублікувати пост" %>
+<% page_subtitle ||= post_exists ? "Оновіть заголовок, текст або зображення існуючої публікації." : "Заповніть форму, щоб додати нову публікацію до блогу." %>
+
+<section class="crud-page form-page">
+  <div class="crud-hero compact-hero">
+    <div>
+      <span class="section-kicker"><%= post_exists ? "Edit CRUD page" : "New CRUD page" %></span>
+      <h2><%= title %></h2>
+      <p><%= page_subtitle %></p>
+    </div>
+    <div class="crud-hero-actions">
+      <%= link_to "На головну", root_path, class: "btn btn-ghost" %>
+      <%= link_to "Керування", manage_posts_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <div class="form-layout">
+    <div class="form-card ai-panel-card">
+      <% if post_exists %>
+        <div class="edit-mode-info modern-info">
+          <strong>Режим редагування</strong>
+          <p>Ви змінюєте пост «<%= post[:title] %>». Після збереження дата оновлення відобразиться на сторінці перегляду.</p>
+        </div>
+      <% end %>
+
+      <%= form_with url: action, method: method_name, local: true, multipart: true, class: "post-form ai-form" do |form| %>
+        <div class="form-group floating-field">
+          <%= form.label :title, "Назва поста" %>
+          <%= form.text_field :title, value: post_exists ? post[:title] : "", required: true, placeholder: "Наприклад: Як створити сучасний Rails Blog" %>
+          <small>Короткий і зрозумілий заголовок краще виглядає у картках.</small>
+        </div>
+
+        <div class="form-group floating-field">
+          <%= form.label :content, "Текст поста" %>
+          <%= form.text_area :content, value: post_exists ? post[:content] : "", rows: 11, required: true, placeholder: "Напишіть основний текст публікації..." %>
+          <small>Підтримується багаторядковий текст, який на show-сторінці буде відображений як стаття.</small>
+        </div>
+
+        <div class="form-group upload-field">
+          <%= form.label :image, "Зображення для поста" %>
+          <div class="upload-box">
+            <span class="upload-icon">🖼️</span>
+            <div>
+              <%= form.file_field :image, accept: "image/*" %>
+              <small>Необовʼязково. Можна додати обкладинку для картки та сторінки поста.</small>
+            </div>
+          </div>
+
+          <% if post_exists && post[:image] %>
+            <div class="current-image modern-current-image">
+              <p>Поточне зображення</p>
+              <%= image_tag post[:image], alt: post[:title] %>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="form-actions modern-form-actions">
+          <%= form.submit submit_text, class: "btn btn-primary" %>
+          <% if post_exists %>
+            <%= link_to "Переглянути пост", post_path(post[:id]), class: "btn btn-secondary" %>
+          <% end %>
+          <%= link_to "Скасувати", manage_posts_path, class: "btn btn-ghost" %>
+        </div>
+      <% end %>
+    </div>
+
+    <aside class="form-sidebar ai-panel-card">
+      <span class="sidebar-label">AI дизайн</span>
+      <h3>Фронтенд CRUD-сторінки</h3>
+      <p>Форма оформлена як сучасна панель: мʼякий фон, округлені блоки, підказки, обкладинка поста та помітні кнопки дій.</p>
+      <ul class="design-checklist">
+        <li>адаптивна верстка</li>
+        <li>стильні поля введення</li>
+        <li>підтримка зображення</li>
+        <li>інтеграція з Rails form_with</li>
+      </ul>
+    </aside>
+  </div>
+</section>

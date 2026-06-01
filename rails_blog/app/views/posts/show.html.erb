@@ -1,0 +1,53 @@
+<% if @post %>
+  <article class="crud-page show-page">
+    <section class="show-hero ai-panel-card">
+      <div class="show-hero-content">
+        <span class="section-kicker">Show CRUD page</span>
+        <h2><%= @post[:title] %></h2>
+        <p class="post-meta modern-meta">
+          Створено: <%= @post[:created_at] %>
+          <% if @post[:updated_at] %>
+            <span>Оновлено: <%= @post[:updated_at] %></span>
+          <% end %>
+        </p>
+        <div class="show-actions">
+          <%= link_to "Редагувати", edit_post_path(@post[:id]), class: "btn btn-primary" %>
+          <%= link_to "До списку", manage_posts_path, class: "btn btn-secondary" %>
+          <%= button_to "Видалити", post_path(@post[:id]), method: :delete, class: "btn btn-danger", form: { class: "inline-delete-form", data: { turbo_confirm: "Видалити пост?" } } %>
+        </div>
+      </div>
+
+      <div class="show-cover">
+        <% if @post[:image] %>
+          <%= image_tag @post[:image], alt: @post[:title] %>
+        <% else %>
+          <div class="show-cover-placeholder">Rails Blog</div>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="article-shell">
+      <div class="article-content ai-panel-card">
+        <span class="article-label">Текст публікації</span>
+        <div class="post-content rich-content">
+          <%= simple_format(@post[:content]) %>
+        </div>
+      </div>
+
+      <aside class="article-aside ai-panel-card">
+        <h3>Дії з постом</h3>
+        <p>Ця сторінка демонструє Rails show action та кнопки для повного CRUD: перегляд, редагування й видалення.</p>
+        <div class="aside-actions">
+          <%= link_to "Головна", root_path, class: "btn btn-ghost" %>
+          <%= link_to "Новий пост", new_post_path, class: "btn btn-primary" %>
+        </div>
+      </aside>
+    </section>
+  </article>
+<% else %>
+  <section class="empty-state">
+    <div class="empty-illustration">⚠️</div>
+    <h3>Пост не знайдено</h3>
+    <%= link_to "Повернутися на головну", root_path, class: "btn btn-primary" %>
+  </section>
+<% end %>
